@@ -1,1 +1,136 @@
-# code
+# FIT-HO — Fitness & Wellness Dashboard
+
+A premium **fitness & wellness SaaS dashboard** built with React 19, TanStack Router, and Tailwind CSS 4. Track workouts, nutrition, sleep, and goals in one beautifully polished interface.
+
+> Deploy-ready for **Vercel** with zero configuration.
+
+---
+
+## Features
+
+- **Dashboard** — activity rings, calorie chart, daily stats, upcoming workouts
+- **Workouts** — log, complete, and manage sessions across 9 categories
+- **Analytics** — visual insights across calories, weight, sleep, and consistency
+- **Calendar** — schedule and review workouts by date
+- **Goals** — set and track daily targets with animated progress rings
+- **Wellness** — hydration, sleep, mood, breathing, meditation timer, heart rate
+- **Settings** — profile, reminders, theme, and preferences
+- **Light / Dark / System** theme with premium OKLch color palette
+- Fully **responsive** — desktop, tablet, and mobile optimised
+- Data persisted in **localStorage** — no backend required
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | React 19 (SPA / client-side rendering) |
+| Routing | TanStack Router 1.x (file-based, auto code-split) |
+| State | `useSyncExternalStore` + localStorage |
+| Styling | Tailwind CSS 4 + OKLch design tokens |
+| Animation | Framer Motion 12 |
+| Charts | Recharts 2 |
+| Icons | Lucide React |
+| UI Primitives | Radix UI + shadcn/ui (New York style) |
+| Build | Vite 7 |
+| Deploy | **Vercel** (static SPA with client-side routing) |
+
+---
+
+## Getting Started
+
+```bash
+# Install dependencies
+npm install
+
+# Start dev server
+npm run dev
+
+# Production build
+npm run build
+
+# Preview production build locally
+npm run preview
+```
+
+---
+
+## Vercel Deployment
+
+Deploy in one click:
+
+```bash
+# Using Vercel CLI
+npx vercel deploy --prod
+```
+
+Or connect this repository to [vercel.com](https://vercel.com) and it will auto-detect the configuration from `vercel.json`.
+
+**Build settings (auto-detected):**
+
+| Setting | Value |
+|---|---|
+| Framework | Vite |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+| Install Command | `npm install` |
+
+The `vercel.json` includes SPA rewrites so all routes (including deep links like `/workouts`, `/analytics`) resolve correctly without 404s.
+
+---
+
+## Project Structure
+
+```
+fit-ho/
+├── index.html               # Vite SPA entry point
+├── public/
+│   └── favicon.svg
+├── vercel.json              # Vercel deployment config
+├── vite.config.ts           # Vite + TanStack Router + Tailwind
+├── src/
+│   ├── main.tsx             # React root (ReactDOM.createRoot)
+│   ├── router.tsx           # Router factory with QueryClient
+│   ├── styles.css           # Tailwind 4 + design tokens
+│   ├── routes/              # File-based pages
+│   │   ├── __root.tsx       # Root layout
+│   │   ├── index.tsx        # Dashboard
+│   │   ├── workouts.tsx
+│   │   ├── analytics.tsx
+│   │   ├── calendar.tsx
+│   │   ├── goals.tsx
+│   │   ├── wellness.tsx
+│   │   └── settings.tsx
+│   ├── components/
+│   │   ├── layout/          # AppShell, Sidebar, Topbar, MobileNav
+│   │   ├── dashboard/
+│   │   ├── analytics/
+│   │   ├── calendar/
+│   │   ├── goals/
+│   │   ├── health/          # Wellness view
+│   │   ├── workouts/
+│   │   ├── settings/
+│   │   ├── ui-extra/        # ProgressRing, StatCard
+│   │   └── ui/              # shadcn/ui primitives
+│   ├── store/               # Global state
+│   ├── hooks/
+│   ├── lib/                 # utils, storage, categories
+│   └── types/
+```
+
+---
+
+## Design System
+
+- **Colors** — OKLch color space for perceptually uniform palettes (light + dark)
+- **Glassmorphism** — `.glass` utility (frosted backdrop-filter surface)
+- **Soft cards** — `.soft-card` with inset shadow depth
+- **Ring glow** — `.ring-glow` for primary-colored ambient shadow
+- **Typography** — Inter with `cv11`, `ss01`, `ss03` OpenType features
+- **Radius scale** — 1.25rem base, `sm` through `4xl`
+- **Animations** — Framer Motion spring physics + custom `pulse-soft` keyframe
+
+---
+
+Made with ❤️ by **Kajal**
